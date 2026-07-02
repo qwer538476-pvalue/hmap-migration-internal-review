@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>통계 서비스 현황 — 전략기획팀</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;700&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1a2e; --ink-mid: #3d3d5c; --ink-light: #7a7a9a;
+    --rule: #e0e0ee; --bg: #fff; --tint: #f7f7fb;
+    --blue: #2c4a8a; --blue-lt: #e8edf8;
+    --amber: #6b4a10; --amber-bg: #fdf6e8; --amber-bd: #e8d090;
+    --red: #8a2c2c; --red-bg: #fdf0f0; --red-bd: #e8b0b0;
+    --green: #1e5c3a; --green-bg: #eef7f2; --green-bd: #a8d8b8;
+  }
+  body { font-family: 'Noto Sans KR', sans-serif; background: #eeeef5; color: var(--ink); font-size: 14px; line-height: 1.8; }
+
+  /* 커버 */
+  .cover { background: var(--ink); color: #fff; padding: 44px 24px 32px; text-align: center; }
+  .cover-eye { font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+  .cover-title { font-family: 'Noto Serif KR', serif; font-size: clamp(17px, 3vw, 24px); font-weight: 700; margin-bottom: 8px; word-break: keep-all; }
+  .cover-sub { font-size: 12px; color: rgba(255,255,255,.5); margin-bottom: 22px; word-break: keep-all; }
+  .cover-meta { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 11px; color: rgba(255,255,255,.4); border-top: 1px solid rgba(255,255,255,.1); padding-top: 14px; }
+  .cover-meta b { color: rgba(255,255,255,.7); font-weight: 500; }
+
+  /* KPI */
+  .kpi { background: var(--blue); display: flex; justify-content: center; flex-wrap: wrap; }
+  .kpi-i { text-align: center; padding: 16px 28px; color: #fff; border-right: 1px solid rgba(255,255,255,.15); }
+  .kpi-i:last-child { border-right: none; }
+  .kpi-n { font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .kpi-l { font-size: 10px; color: rgba(255,255,255,.6); line-height: 1.4; }
+
+  /* 본문 */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 14px 64px; }
+
+  /* 섹션 */
+  .sec { background: #fff; border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+  .sec-head { padding: 13px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 10px; background: var(--tint); }
+  .sec-num { font-size: 10px; font-weight: 700; color: var(--blue); background: var(--blue-lt); border: 1px solid #b8c8e8; border-radius: 3px; padding: 2px 7px; flex-shrink: 0; }
+  .sec-title { font-size: 13.5px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+
+  /* 논점 한 줄 */
+  .point { display: flex; align-items: flex-start; gap: 8px; padding: 10px 20px; background: var(--blue-lt); border-bottom: 1px solid #c8d8f0; font-size: 12.5px; color: var(--blue); line-height: 1.6; word-break: keep-all; }
+  .point-ico { flex-shrink: 0; font-size: 11px; font-weight: 700; margin-top: 1px; }
+
+  /* 콘텐츠 패딩 */
+  .sec-body { padding: 16px 20px; }
+
+  /* 운영현황 테이블 */
+  .ot { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .ot col.c1 { width: 96px; }
+  .ot col.c2 { width: 130px; }
+  .ot col.c3 { width: 80px; }
+  .ot col.c4 { width: auto; }
+  .ot col.c5 { width: auto; }
+  .ot thead th { background: var(--ink); color: #fff; font-size: 10px; font-weight: 500; letter-spacing: .05em; padding: 8px 12px; text-align: left; border-right: 1px solid rgba(255,255,255,.1); }
+  .ot thead th:last-child { border-right: none; }
+  .ot tbody tr { border-bottom: 1px solid var(--rule); }
+  .ot tbody tr:last-child { border-bottom: none; }
+  .ot td { padding: 12px 12px; vertical-align: top; color: var(--ink-mid); line-height: 1.6; word-break: keep-all; border-right: 1px solid var(--rule); }
+  .ot td:last-child { border-right: none; }
+  .ot td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .cm { font-weight: 600; color: var(--ink); display: block; margin-bottom: 2px; }
+  .cs { font-size: 10.5px; color: var(--ink-light); display: block; word-break: break-all; }
+  /* 상태 뱃지 */
+  .badge { display: inline-block; font-size: 9.5px; font-weight: 600; border-radius: 3px; padding: 2px 6px; margin-top: 5px; }
+  .b-hold  { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red-bd); }
+  .b-pend  { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-bd); }
+  .b-ok    { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+  .b-info  { background: var(--blue-lt);  color: var(--blue);  border: 1px solid #b8c8e8; }
+
+  /* 문제점 리스트 */
+  .prob-list { display: flex; flex-direction: column; gap: 8px; }
+  .prob { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .prob-head { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: var(--tint); border-bottom: 1px solid var(--rule); }
+  .prob-title { font-size: 12.5px; font-weight: 600; color: var(--ink); word-break: keep-all; }
+  .prob-body { padding: 9px 14px; font-size: 12.5px; color: var(--ink-mid); line-height: 1.7; word-break: keep-all; }
+
+  /* R&R 테이블 */
+  .rr { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .rr thead th { background: var(--tint); font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--ink-light); padding: 7px 12px; text-align: left; border-bottom: 1px solid var(--rule); }
+  .rr tbody tr { border-bottom: 1px solid var(--rule); }
+  .rr tbody tr:last-child { border-bottom: none; }
+  .rr td { padding: 10px 12px; color: var(--ink-mid); vertical-align: top; line-height: 1.65; word-break: keep-all; }
+  .rr td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; width: 160px; }
+
+  /* 봇 대응 */
+  .bot-rows { display: flex; flex-direction: column; gap: 7px; }
+  .bot-row { display: flex; gap: 10px; padding: 10px 13px; background: var(--tint); border: 1px solid var(--rule); border-radius: 5px; font-size: 12.5px; color: var(--ink-mid); line-height: 1.65; word-break: keep-all; }
+  .bot-dot { flex-shrink: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--rule); margin-top: 7px; }
+  code.ip { font-family: monospace; font-size: 11.5px; background: rgba(44,74,138,.08); color: var(--blue); padding: 1px 6px; border-radius: 3px; }
+  code.ua { font-family: monospace; font-size: 10.5px; background: rgba(44,74,138,.06); color: var(--ink-mid); padding: 3px 7px; border-radius: 3px; display: inline-block; margin-top: 4px; line-height: 1.5; word-break: break-all; }
+
+  /* 문서 목록 */
+  .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .doc-card { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .doc-card-head { background: var(--ink); color: #fff; font-size: 11px; font-weight: 600; padding: 8px 13px; }
+  .doc-card-body { padding: 10px 13px; display: flex; flex-direction: column; gap: 5px; }
+  .doc-item { font-size: 12px; color: var(--ink-mid); display: flex; gap: 6px; align-items: flex-start; line-height: 1.55; }
+  .doc-dot { flex-shrink: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-light); margin-top: 6px; }
+
+  /* 확인사항 */
+  .chk-list { display: flex; flex-direction: column; gap: 7px; }
+  .chk { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border: 1px solid var(--rule); border-radius: 6px; background: var(--tint); font-size: 13px; color: var(--ink-mid); line-height: 1.7; word-break: keep-all; }
+  .chk-n { flex-shrink: 0; font-size: 10px; font-weight: 700; color: #fff; background: var(--blue); border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .chk strong { color: var(--ink); }
+
+  /* 모바일 */
+  .m-cards { display: none; flex-direction: column; gap: 8px; }
+  .m-card { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .m-card-h { background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; padding: 9px 13px; }
+  .m-card-b { padding: 11px 13px; display: flex; flex-direction: column; gap: 7px; }
+  .m-r { font-size: 12px; }
+  .m-lbl { font-size: 9px; font-weight: 700; letter-spacing: .07em; color: var(--ink-light); margin-bottom: 1px; }
+  .m-val { color: var(--ink-mid); line-height: 1.5; }
+
+  /* 용어 툴팁 — JS fixed 방식 */
+  .tt { border-bottom: 1px dashed var(--blue); cursor: help; color: inherit; }
+  #tt-box { position: fixed; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 400; line-height: 1.65; white-space: pre-wrap; min-width: 200px; max-width: 280px; padding: 9px 12px; border-radius: 6px; pointer-events: none; z-index: 9999; word-break: keep-all; font-family: 'Noto Sans KR', sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.22); display: none; }
+
+  /* 팀 내 논의 섹션 */
+  .discuss-list { display: flex; flex-direction: column; gap: 16px; }
+  .discuss-item { border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
+  .discuss-head { display: flex; align-items: center; gap: 10px; padding: 11px 16px; background: var(--tint); border-bottom: 1px solid var(--rule); }
+  .discuss-num { flex-shrink: 0; font-size: 10px; font-weight: 700; color: #fff; background: var(--blue); border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
+  .discuss-title { font-size: 13px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+  .discuss-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .discuss-desc { font-size: 13px; color: var(--ink-mid); line-height: 1.8; word-break: keep-all; }
+  .discuss-options { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+  .discuss-option { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--ink-mid); line-height: 1.7; word-break: keep-all; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 5px; background: #fff; }
+  .discuss-option-lv { flex-shrink: 0; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 3px; margin-top: 2px; white-space: nowrap; }
+  .lv-low  { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+  .lv-mid  { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-bd); }
+  .lv-high { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red-bd); }
+  .discuss-q { font-size: 12px; color: var(--blue); font-weight: 600; margin-top: 6px; padding: 8px 12px; background: var(--blue-lt); border-radius: 4px; word-break: keep-all; }
+  .discuss-q::before { content: 'Q. '; }
+
+  .footer { border-top: 1px solid var(--rule); padding: 13px 20px; font-size: 11px; color: var(--ink-light); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; background: #fff; }
+
+  /* 반응형 */
+  @media (min-width: 600px) {
+    .cover { padding: 48px 48px 34px; }
+    .wrap { padding: 32px 28px 72px; }
+    .sec-body { padding: 18px 24px; }
+    .point { padding: 10px 24px; }
+  }
+  @media (min-width: 960px) {
+    .wrap { padding: 36px 32px 80px; }
+  }
+  @media (max-width: 599px) {
+    .kpi-i { width: 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,.12); padding: 12px 8px; }
+    .kpi-i:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.15); }
+    .kpi-i:nth-last-child(-n+2) { border-bottom: none; }
+    .kpi { flex-wrap: wrap; }
+    .ot, .ot thead, .ot tbody, .ot tr, .ot td, .ot th { display: none; }
+    .m-cards { display: flex; }
+    .doc-grid { grid-template-columns: 1fr; }
+    .rr td:first-child { width: auto; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eye">내부 검토 문서</div>
+  <div class="cover-title">통계 서비스 현황 — 전략기획팀</div>
+  <div class="cover-sub">개발부문 통계현황 정리(26.06.23) 기반 현황 파악</div>
+  <div class="cover-meta">
+    <span><b>작성</b> 전략기획팀</span>
+    <span><b>기준</b> 2026년 6월</span>
+    <span><b>참조</b> 개발부문 통계현황 정리 26.06.23</span>
+  </div>
+</div>
+
+<div class="kpi">
+  <div class="kpi-i"><div class="kpi-n">3개</div><div class="kpi-l">시스템 병행 운영</div></div>
+  <div class="kpi-i"><div class="kpi-n">880만원</div><div class="kpi-l">월 운영 비용</div></div>
+  <div class="kpi-i"><div class="kpi-n">월 1.1명</div><div class="kpi-l">개발 인력 투입<br><span style="font-size:9px;opacity:.7">(3개 시스템 합산)</span></div></div>
+  <div class="kpi-i"><div class="kpi-n">미확정</div><div class="kpi-l">HMAP 2.0 전환 일정</div></div>
+</div>
+
+<div class="wrap">
+
+  <!-- 01 운영 현황 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">통계 서비스별 운영 현황</span></div>
+    <div class="point"><span class="point-ico">→</span> 3개 시스템이 각기 다른 목적·비용으로 병행 중. 2.0 일정이 확정되지 않는 한 이 구조는 유지된다.</div>
+    <div class="sec-body">
+      <table class="ot">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+        <thead><tr><th>시스템</th><th>월 비용</th><th>월 인력</th><th>현재 상태</th><th>장기 계획</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="tt" data-tip="HMAP = Hankook Media Analytics Platform&#10;독자 행동 데이터(기사 클릭·스크롤·체류시간 등)를 수집하는 자체 통계 시스템. 1.0은 2017년 도입된 구버전.">HMAP 1.0</span></td>
+            <td><span class="cm">약 350만원</span><span class="cs"><span class="tt" data-tip="Elasticsearch: 데이터를 빠르게 검색·조회하는 저장소. 1.0의 핵심 DB.">ES</span> 158 · <span class="tt" data-tip="MongoDB: 문서형 데이터베이스. 비정형 데이터 저장에 사용.">MongoDB</span> 52 · <span class="tt" data-tip="Azure: Microsoft의 클라우드 서버 서비스. HMAP 1.0의 서버 인프라로 사용 중. KT 회선과 함께 운영.">Azure</span> 140</span></td>
+            <td><span class="cm">약 0.3명</span><span class="cs">백엔드·프론트 분할</span></td>
+            <td><span class="tt" data-tip="봇(Bot): 사람이 아닌 자동화 프로그램이 발생시키는 트래픽. 통계 수치를 왜곡하므로 제거 필요.">봇</span> 대응·보정·모니터링. 고도화 없이 현상 유지<br><span class="badge b-hold">종료 예정</span></td>
+            <td>2.0 도입 후 병행 3개월 뒤 종료. KT 유지 여부 협의 전<br><span class="badge b-pend">일정 미확정</span></td>
+          </tr>
+          <tr>
+            <td><span class="tt" data-tip="HMAP 2.0: 1.0의 후속 버전. AWS 클라우드 기반으로 재설계됐으며 더 많은 데이터를 유연하게 수집·저장할 수 있음. 현재 전환 진행 중.">HMAP 2.0</span></td>
+            <td><span class="cm">약 530만원</span><span class="cs"><span class="tt" data-tip="AWS: Amazon Web Services. 서버·저장소·네트워크를 클라우드로 제공하는 서비스.">AWS</span> <span class="tt" data-tip="EC2: 가상 서버&#10;API GW: 데이터 수신 창구&#10;Kinesis: 실시간 데이터 스트림&#10;Lambda: 자동 실행 코드&#10;S3: 파일 저장소&#10;WAF: 악성 트래픽 차단">EC2·API GW·Kinesis<br>Lambda·S3·WAF 등</span></span></td>
+            <td><span class="cm">약 0.8명</span><span class="cs">백엔드·프론트 분할</span></td>
+            <td><span class="tt" data-tip="정합성: 여러 시스템의 데이터가 서로 일치하는지 여부. 오픈 이후 수집 누락·오류 항목을 확인·수정 중.">정합성</span> 확인 중. 답보 상태<br><span class="badge b-pend">진행 답보</span></td>
+            <td>전사 통계 활용 목표. <span class="tt" data-tip="DW(Data Warehouse): 전사 데이터를 한곳에 모아 분석할 수 있게 하는 통합 저장소. PoC는 실제 도입 전 소규모 검증 테스트.">DW 도입 PoC</span>·<span class="tt" data-tip="TextToSQL: 자연어(한국어)로 질문하면 SQL 쿼리로 자동 변환해 데이터를 조회해주는 AI 기능. 비개발자도 직접 데이터 조회 가능.">TextToSQL</span> 개발 중 (~7월 초)<br><span class="badge b-info">진행 중</span></td>
+          </tr>
+          <tr>
+            <td><span class="tt" data-tip="GA4(Google Analytics 4): 구글에서 제공하는 웹 분석 도구. 무료로 사용 가능하며 독자 행동 패턴 파악에 활용 중.">GA4</span></td>
+            <td><span class="cm">무료</span><span class="cs"><span class="tt" data-tip="BigQuery: 구글의 대용량 데이터 분석 도구. GA4 데이터를 SQL로 직접 분석할 때 사용. 처리량에 따라 비용 발생.">BigQuery</span> 약 10만원 (변동)</span></td>
+            <td><span class="cm">약 0.2명</span><span class="cs">프론트 분할</span></td>
+            <td>전략부문 닷컴 독자 분석용. 콘텐츠운영부 미활용<br><span class="badge b-ok">운영 중</span></td>
+            <td>별도 유지 계획 없음. HMAP 2.0과 함께 코드 재정비 예정<br><span class="badge b-info">현상 유지</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- 모바일 -->
+      <div class="m-cards">
+        <div class="m-card"><div class="m-card-h">HMAP 1.0 <span class="badge b-hold" style="margin-left:6px">종료 예정</span></div><div class="m-card-b"><div class="m-r"><div class="m-lbl">월 비용</div><div class="m-val">약 350만원 (ES 158 · MongoDB 52 · Azure 140)</div></div><div class="m-r"><div class="m-lbl">월 인력</div><div class="m-val">약 0.3명 (백엔드·프론트 분할)</div></div><div class="m-r"><div class="m-lbl">현재 상태</div><div class="m-val">봇 대응·보정·모니터링. 고도화 없이 현상 유지</div></div><div class="m-r"><div class="m-lbl">장기 계획</div><div class="m-val">2.0 도입 후 병행 3개월 뒤 종료. KT 유지 여부 협의 전</div></div></div></div>
+        <div class="m-card"><div class="m-card-h">HMAP 2.0 <span class="badge b-pend" style="margin-left:6px">진행 답보</span></div><div class="m-card-b"><div class="m-r"><div class="m-lbl">월 비용</div><div class="m-val">약 530만원 (AWS EC2·API GW·Kinesis·Lambda·S3·WAF 등)</div></div><div class="m-r"><div class="m-lbl">월 인력</div><div class="m-val">약 0.8명 (백엔드·프론트 분할)</div></div><div class="m-r"><div class="m-lbl">현재 상태</div><div class="m-val">뉴플랫폼 오픈 후 정합성 확인 중. 답보 상태</div></div><div class="m-r"><div class="m-lbl">장기 계획</div><div class="m-val">전사 통계 활용 목표. DW PoC·TextToSQL 개발 중 (~7월 초)</div></div></div></div>
+        <div class="m-card"><div class="m-card-h">GA4 <span class="badge b-ok" style="margin-left:6px">운영 중</span></div><div class="m-card-b"><div class="m-r"><div class="m-lbl">월 비용</div><div class="m-val">무료 (BigQuery 약 10만원, 변동)</div></div><div class="m-r"><div class="m-lbl">월 인력</div><div class="m-val">약 0.2명 (프론트 분할)</div></div><div class="m-r"><div class="m-lbl">현재 상태</div><div class="m-val">전략부문 닷컴 분석용. 콘텐츠운영부 미활용</div></div><div class="m-r"><div class="m-lbl">장기 계획</div><div class="m-val">별도 유지 계획 없음. HMAP 2.0과 함께 재정비 예정</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 문제점 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">현재 운영상 문제점</span></div>
+    <div class="point"><span class="point-ico">→</span> 봇 기준 불일치와 2.0 일정 미확정이 연쇄적으로 다른 문제들을 묶어두고 있는 구조.</div>
+    <div class="sec-body">
+      <div class="prob-list">
+        <div class="prob">
+          <div class="prob-head"><span class="badge b-pend">데이터 정합성</span><span class="prob-title" style="margin-left:4px">봇 처리 기준 불일치</span></div>
+          <div class="prob-body">HMAP 1.0은 봇을 아예 수집하지 않는 방식, 2.0은 봇을 일단 전부 저장한 뒤 데이터를 볼 때 걸러내는 방식으로 각각 다르게 운영 중. 현재 1.0에 대한 봇 보정 작업만 진행 중이며 2.0에는 동일한 보정이 적용되지 않음. <span style="font-size:11.5px;color:var(--ink-light)">→ 같은 날짜를 조회해도 어느 시스템 기준이냐에 따라 숫자가 달라질 수 있음.</span></div>
+        </div>
+        <div class="prob">
+          <div class="prob-head"><span class="badge b-hold">일정 지연</span><span class="prob-title" style="margin-left:4px">HMAP 2.0 도입 지연</span></div>
+          <div class="prob-body"><span class="tt" data-tip="HERB: 한국일보 자체 CMS(기사 작성·관리 시스템). HERB 개편 시 통계 시스템도 함께 바꾸려 했으나 일정이 밀림.">HERB</span> 도입 시기에 맞춰 계획됐으나 올해 뉴플랫폼 개편 이후로 연기됨. 현재 진행 답보 상태. 개발부문은 전략부문이 "어떤 데이터를 어떻게 쓸 건지" 먼저 확정해줘야 개발 일정을 잡을 수 있다는 입장.</div>
+        </div>
+        <div class="prob">
+          <div class="prob-head"><span class="badge b-info">현상 유지</span><span class="prob-title" style="margin-left:4px">HMAP 1.0 고도화 중단</span></div>
+          <div class="prob-body">도입 7년차. 2.0 전환 계획으로 고도화 없이 모니터링만 진행. 최근 운영부의 1.0 기준 HERB 화면 개선 요청 접수됐으나 2.0 일정 미확정으로 전면 홀딩 상태.</div>
+        </div>
+        <div class="prob">
+          <div class="prob-head"><span class="badge b-hold">리소스 과다</span><span class="prob-title" style="margin-left:4px">3개 시스템 병행 운영 복잡성</span></div>
+          <div class="prob-body">홈페이지에 3개 이벤트 처리 <span class="tt" data-tip="이벤트 처리 로직: 독자가 기사를 클릭하거나 스크롤할 때 발생하는 행동을 감지해 각 통계 시스템으로 전송하는 코드. 시스템이 3개면 같은 행동을 3곳에 동시에 보내야 해서 코드가 복잡해짐.">로직</span>이 수반되어 운영 복잡성 지속 증가. <span class="tt" data-tip="뉴플랫폼: 한국일보 홈페이지·기사 페이지를 전면 개편한 새 시스템. 2024년 오픈.">뉴플랫폼</span> 개편 시 약 5명, 현재 운영 시 월 1.1명 투입.</div>
+        </div>
+        <div class="prob">
+          <div class="prob-head"><span class="badge b-pend">구조적 문제</span><span class="prob-title" style="margin-left:4px">데이터 제공 요청 증가</span></div>
+          <div class="prob-body"><span class="tt" data-tip="DB(Database): 수집된 데이터가 저장되는 곳. 현재 전략부문·콘텐츠운영부는 직접 접근 권한이 없어 필요한 데이터가 있을 때마다 개발팀에 추출 요청을 해야 함.">DB</span> 직접 접근 권한이 없어 필요한 데이터가 있을 때마다 개발팀에 요청해야 하는 구조. 이 요청이 쌓이면서 개발 리소스 소모가 심해지고 있음. 예) 월별 인기기사, 프리미엄기사 성과측정, 월별 포상 데이터 등.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 R&R -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">부문 간 역할 분담(R&R) 협의 필요 사항</span></div>
+    <div class="sec-body">
+      <table class="rr" style="margin-bottom:16px;">
+        <thead><tr><th>협의 필요 항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>데이터 정의·확정 주체</td><td>어느 부문이 데이터 기준을 최종 확정하는지 미정</td></tr>
+          <tr><td>검수 주체 및 역할</td><td><span class="tt" data-tip="검수: 수집된 데이터가 정확한지, 누락은 없는지 확인하는 작업. 지금은 이걸 누가 해야 하는지 명확한 기준이 없음.">검수</span>를 누가, 어떤 기준으로 할지 미정</td></tr>
+          <tr><td>전사 데이터 일관성 유지</td><td>공통 <span class="tt" data-tip="쿼리(Query): 데이터베이스에서 원하는 데이터를 꺼내오는 질의문(코드). 같은 지표를 부문마다 다른 쿼리로 뽑으면 숫자가 달라질 수 있음.">쿼리</span> 기준 수립 및 유지 주체 필요 — 부문마다 다른 방식으로 같은 지표를 뽑는 상황 방지</td></tr>
+          <tr><td>이슈 발생 시 대응 주체</td><td>수집·저장 이슈 vs 활용·해석 이슈 구분 기준 없음</td></tr>
+          <tr><td>장기 비전·목표 수립</td><td>데이터 활용 방향에 대한 전사 합의 부재</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--ink-light);margin-bottom:8px;">이전 R&R (개발부문 기재 기준)</div>
+      <table class="rr">
+        <thead><tr><th>부문</th><th>역할</th></tr></thead>
+        <tbody>
+          <tr><td>개발부문</td><td>요청받은 데이터 수집·저장, 원본 데이터 안정적 관리, 효율적인 분석용 데이터 제공</td></tr>
+          <tr><td>콘텐츠운영부</td><td>데이터 소비자 <span class="tt" data-tip="데이터 소비자: 직접 데이터를 분석하지 않고, 분석된 결과물을 전달받아 활용하는 역할.">ⓘ</span></td></tr>
+          <tr><td>데이터팀 (전략부문)</td><td>분석 주체, <span class="tt" data-tip="검수 주체: 수집 데이터의 정확성·누락 여부를 확인하는 담당. 개발부문 문서에는 이게 전략부문 역할로 기재돼 있음.">검수 주체</span>, <span class="tt" data-tip="결과 리포팅: 분석 결과를 상위 부서나 관련 부문에 보고하는 역할.">결과 리포팅 주체</span>, 데이터 소비자</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 04 봇 대응 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">최근 봇 유입 대응 작업 (05/26~27)</span></div>
+    <div class="point"><span class="point-ico">→</span> 1.0 기준으로만 보정이 이루어져 2.0 데이터에는 이 시점 보정이 반영되지 않음.</div>
+    <div class="sec-body">
+      <div class="bot-rows">
+        <div class="bot-row"><div class="bot-dot"></div><div>HMAP 1.0 기준으로 봇 여부 판단. 특정 <span class="tt" data-tip="UA(User Agent): 웹사이트에 접속할 때 브라우저가 자동으로 보내는 신분증 같은 정보. 어떤 기기·브라우저인지 알 수 있음. 봇은 UA를 사람처럼 위장하는 경우가 많음.">UA</span> 유입 증가 확인 — 아래 문자열이 포함된 비정상 접속이 급증<br><code class="ua">Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ... + testCode:type=ArticleData;env=Browser</code></div></div>
+        <div class="bot-row"><div class="bot-dot"></div><div>특정 <span class="tt" data-tip="IP 대역: 같은 네트워크 대역에 속하는 IP 주소 묶음. /24는 약 256개의 IP를 포함. 동일 대역에서 대량 접속이 오면 봇으로 의심.">IP 대역</span> 유입 증가 확인 &nbsp;<code class="ip">116.179.37.0/24</code>&nbsp;&nbsp;<code class="ip">194.0.226.0/24</code></div></div>
+        <div class="bot-row"><div class="bot-dot"></div><div>분석 자료 콘텐츠운영부·전략부문에 공유 완료 (OneDrive)</div></div>
+        <div class="bot-row"><div class="bot-dot"></div><div><span class="tt" data-tip="AWS WAF(Web Application Firewall): 웹사이트로 들어오는 트래픽을 자동으로 감시하고 악성 접속을 차단하는 보안 서비스.">AWS WAF</span> 의심 IP 대역 자동 탐지 서비스 개발 중. 탐지된 IP를 의심·검토 필요·정보 부족 3단계로 분류. 실제 차단 여부는 운영자가 복수 근거 종합해 최종 판단</div></div>
+        <div class="bot-row"><div class="bot-dot"></div><div>5월 26~27일 HMAP 1.0 기준 데이터 보정 완료 <span style="font-size:11.5px;color:var(--ink-light)">— 단, 2.0 데이터는 별도 보정 미적용</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 보유 문서 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">개발부문 보유 개발 문서 현황</span></div>
+    <div class="point"><span class="point-ico">→</span> 2.0 고도화 문서가 분석·설계·구현·QA까지 존재한다면, 어느 단계까지 완료됐는지가 협의 출발점.</div>
+    <div class="sec-body">
+      <div class="doc-grid">
+        <div class="doc-card">
+          <div class="doc-card-head">HMAP 1.0</div>
+          <div class="doc-card-body">
+            <div class="doc-item"><div class="doc-dot"></div>개발서버정보</div>
+            <div class="doc-item"><div class="doc-dot"></div><span class="tt" data-tip="Elasticsearch: 1.0에서 데이터를 저장·검색하는 핵심 DB. 여기서는 어떤 항목들이 저장되는지 정의한 문서.">Elasticsearch 저장 데이터 정의</span></div>
+            <div class="doc-item"><div class="doc-dot"></div>저장 프로세스</div>
+            <div class="doc-item"><div class="doc-dot"></div><span class="tt" data-tip="유입경로 수집(채널코드): 독자가 어떤 경로(네이버 검색·카카오·SNS·직접 접속 등)로 기사에 들어왔는지를 구분하는 코드 체계와 수집 방법을 정의한 문서.">유입경로 수집 (채널코드)</span></div>
+            <div class="doc-item"><div class="doc-dot"></div>용어정리</div>
+            <div class="doc-item"><div class="doc-dot"></div>각종 개발문서</div>
+            <div class="doc-item"><div class="doc-dot"></div><span class="tt" data-tip="프론트 개발가이드: 웹페이지 화면단(프론트엔드)에서 통계 이벤트를 어떻게 심고 전송하는지 개발자 대상으로 작성한 가이드.">프론트 개발가이드</span></div>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-card-head">HMAP 2.0</div>
+          <div class="doc-card-body">
+            <div class="doc-item"><div class="doc-dot"></div>고도화 문서 — 분석</div>
+            <div class="doc-item"><div class="doc-dot"></div>고도화 문서 — 설계</div>
+            <div class="doc-item"><div class="doc-dot"></div>고도화 문서 — 구현</div>
+            <div class="doc-item"><div class="doc-dot"></div>고도화 문서 — <span class="tt" data-tip="QA(Quality Assurance): 개발이 끝난 후 실제로 잘 작동하는지 검증하는 테스트 단계.">QA</span></div>
+            <div class="doc-item"><div class="doc-dot"></div>단계별 진행 계획</div>
+            <div class="doc-item"><div class="doc-dot"></div><span class="tt" data-tip="H-Index: 기사의 영향력을 수치화한 한국일보 자체 지표. 조회수 외에 체류시간·열독률 등을 종합해 산출.">H-Index 분석자료</span></div>
+            <div class="doc-item"><div class="doc-dot"></div>프론트 개발가이드</div>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-card-head">GA4 (GTM)</div>
+          <div class="doc-card-body">
+            <div class="doc-item"><div class="doc-dot"></div>프론트 개발가이드</div>
+            <div class="doc-item"><div class="doc-dot"></div>정책수립 및 향후 운영방안</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 확인사항 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">개발부문에 확인 필요 사항</span></div>
+    <div class="sec-body">
+      <div class="chk-list">
+        <div class="chk"><div class="chk-n">1</div><span><strong>HMAP 2.0 현재 수집 항목 명세</strong> — 2.0에서 지금 실제로 수집되고 있는 데이터 목록과 누락·오류 현황. 우리가 어떤 데이터를 쓸 수 있는지 파악하는 출발점</span></div>
+        <div class="chk"><div class="chk-n">2</div><span><strong>1.0·2.0 봇 처리 기준 통일 방향</strong> — 지금은 기준이 달라 같은 날짜를 봐도 숫자가 다름. 전사 보고에 쓸 단일 기준 시스템 확정 필요</span></div>
+        <div class="chk"><div class="chk-n">3</div><span><strong>2.0 고도화 문서 완료 단계 확인</strong> — 분석→설계→구현→QA 중 어디까지 됐는지. 개발이 멈춘 지점이 기술 문제인지, 우리 요건이 실제로 없어서인지 구분 필요</span></div>
+        <div class="chk"><div class="chk-n">4</div><span><strong>1.0 과도기 운영 방침</strong> — 2.0 전환 전까지 현업(운영부 등)의 개선 요청을 어디까지 받아줄 건지 기준 필요. 지금은 전면 홀딩 중</span></div>
+        <div class="chk"><div class="chk-n">5</div><span><strong>TextToSQL 프로토타입 결과 공유 일정</strong> — 7월 초 완료 예정. 한국어로 질문하면 데이터를 바로 조회해주는 기능으로, 잘 되면 개발팀에 매번 요청하지 않아도 됨</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 팀 내 논의 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><span class="sec-title">팀 내 사전 논의 필요 사항</span></div>
+    <div class="sec-body">
+      <div class="discuss-list">
+
+        <!-- 논의 1 -->
+        <div class="discuss-item">
+          <div class="discuss-head">
+            <div class="discuss-num">1</div>
+            <div class="discuss-title">GA4를 계속 쓸 건지 말 건지</div>
+          </div>
+          <div class="discuss-body">
+            <div class="discuss-desc">
+              개발부문 문서에는 GA4 "별도 유지 계획 없음"으로 명시돼 있다. 그런데 현재 전략부문은 GA4를 닷컴 독자 행동 분석에 쓰고 있고, 콘텐츠운영부는 이미 쓰지 않는다. HMAP 2.0으로 전환된 이후에도 GA4가 필요한지, 필요하다면 어떤 목적으로 남길 건지 우리가 먼저 정해야 한다.
+            </div>
+            <div class="discuss-options">
+              <div class="discuss-option">
+                <span class="discuss-option-lv lv-low">안 1</span>
+                <span>2.0 전환 후 GA4 종료. HMAP 2.0이 커버하는 범위로 대체. 비용·관리 부담 감소.</span>
+              </div>
+              <div class="discuss-option">
+                <span class="discuss-option-lv lv-mid">안 2</span>
+                <span>GA4는 <span class="tt" data-tip="퍼널 분석: 독자가 사이트에 들어와서 기사를 읽고 나가기까지의 단계별 이탈 흐름을 분석하는 방법. HMAP은 기사 단위 중심이라 이런 흐름 분석이 약함.">세션 기반 퍼널·이탈률</span> 등 HMAP이 제공하지 않는 지표 한정으로 유지. 역할 범위 명확히 분리.</span>
+              </div>
+              <div class="discuss-option">
+                <span class="discuss-option-lv lv-high">안 3</span>
+                <span>2.0 수집 범위 확정 전까지 GA4 현상 유지. 전환 완료 후 재검토.</span>
+              </div>
+            </div>
+            <div class="discuss-q">우리 팀이 GA4에서 지금 실제로 보는 게 뭔지 — HMAP으로 대체 가능한 건지 아닌지부터 확인해야 한다.</div>
+          </div>
+        </div>
+
+        <!-- 논의 2 -->
+        <div class="discuss-item">
+          <div class="discuss-head">
+            <div class="discuss-num">2</div>
+            <div class="discuss-title">개발팀에 줄 요건 — H-index 질적 지표가 먼저냐, PV 같은 양적 지표가 먼저냐</div>
+          </div>
+          <div class="discuss-body">
+            <div class="discuss-desc">
+              개발부문은 "전략부문 요건 확정 후 개발 일정 수립"이라는 입장이다. 우리가 요건을 줄 때 방향이 두 갈래다. <span class="tt" data-tip="H-index 질적 지표: 기사 영향력을 수치화하는 한국일보 자체 지표. 열독률(얼마나 읽었는지)·체류시간·재순환율(다른 기사로 이어지는 비율) 등 독자 행동의 질을 반영하는 지표들.">H-index 질적 지표</span>(열독률·체류시간·재순환율)를 먼저 요건으로 주면 2.0의 핵심 목적에 부합하지만, 현재 <span class="tt" data-tip="article_scroll2 누락: 2024년 1월 뉴플랫폼 개편 이후 스크롤 깊이 이벤트가 약 63% 누락되고 있어 열독률 산출이 불가한 상태.">수집 이슈</span>로 당장 쓸 수 없는 항목이 포함된다. 반대로 PV·UV·채널별 유입 같은 양적 지표를 먼저 요건으로 주면 빠르게 개발 일정을 잡을 수 있지만, 2.0을 도입하는 본래 목적과 맞지 않는다는 문제가 있다.
+            </div>
+            <div class="discuss-options">
+              <div class="discuss-option">
+                <span class="discuss-option-lv lv-low">안 1 — 질적 지표 우선</span>
+                <span><span class="tt" data-tip="H-index 질적 지표: 열독률·체류시간·재순환율. 기사를 얼마나 깊이 읽었는지, 다음 기사로 이어졌는지를 측정.">H-index 질적 지표</span>를 1순위 요건으로 제시. 수집 이슈 해소와 개발 일정을 연동. 2.0 도입 목적에 부합하나, 단기 일정 확정이 어려울 수 있음.</span>
+              </div>
+              <div class="discuss-option">
+                <span class="discuss-option-lv lv-mid">안 2 — 양적 지표 우선, 질적 지표 후속</span>
+                <span><span class="tt" data-tip="PV(Page View)·UV(Unique Visitor)·채널별 유입: 기사 조회수, 순방문자, 유입 경로. 현재도 수집되고 있어 즉시 요건 정의 가능.">PV·UV·채널별 유입</span>을 1순위로 먼저 확정해 개발 일정을 잡고, H-index 지표는 수집 이슈 해소 후 2단계로 추가. 속도는 빠르나 두 번 협의가 필요.</span>
+              </div>
+              <div class="discuss-option">
+                <span class="discuss-option-lv lv-high">안 3 — 패키지로 한번에</span>
+                <span>질적·양적 지표 전체를 한꺼번에 요건으로 제시. 수집 이슈 항목은 "조건부 (이슈 해소 후)"로 표시해 넘김. 협의는 한 번이지만 개발팀이 일정 산정에 난색을 표할 수 있음.</span>
+              </div>
+            </div>
+            <div class="discuss-q">2.0 도입의 핵심 명분이 H-index 지표 구현이라면 안 1이 맞다. 단기에 뭔가 보여줘야 하는 상황이라면 안 2가 현실적이다.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <span>한국일보 전략기획팀 · 미디어전략실</span>
+  <span>내부 검토용 · 2026년 6월</span>
+</div>
+
+<div id="tt-box"></div>
+
+<script>
+  const box = document.getElementById('tt-box');
+  document.querySelectorAll('.tt').forEach(el => {
+    el.addEventListener('mouseenter', e => {
+      box.textContent = el.dataset.tip;
+      box.style.display = 'block';
+      move(e);
+    });
+    el.addEventListener('mousemove', move);
+    el.addEventListener('mouseleave', () => { box.style.display = 'none'; });
+  });
+  function move(e) {
+    const pad = 12, bw = box.offsetWidth, bh = box.offsetHeight;
+    let x = e.clientX + pad, y = e.clientY + pad;
+    if (x + bw > window.innerWidth - 8) x = e.clientX - bw - pad;
+    if (y + bh > window.innerHeight - 8) y = e.clientY - bh - pad;
+    box.style.left = x + 'px';
+    box.style.top  = y + 'px';
+  }
+</script>
+</body>
+</html>
