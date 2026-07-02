@@ -244,11 +244,11 @@
         </div>
         <div class="prob">
           <div class="prob-head"><span class="badge b-hold">리소스 과다</span><span class="prob-title" style="margin-left:4px">3개 시스템 병행 운영 복잡성</span></div>
-          <div class="prob-body">홈페이지에 3개 이벤트 처리 <span class="tt" data-tip="이벤트 처리 로직: 독자가 기사를 클릭하거나 스크롤할 때 발생하는 행동을 감지해 각 통계 시스템으로 전송하는 코드. 시스템이 3개면 같은 행동을 3곳에 동시에 보내야 해서 코드가 복잡해짐.">로직</span>이 수반되어 운영 복잡성 지속 증가. <span class="tt" data-tip="뉴플랫폼: 한국일보 홈페이지·기사 페이지를 전면 개편한 새 시스템. 2024년 오픈.">뉴플랫폼</span> 개편 시 약 5명, 현재 운영 시 월 1.1명 투입.</div>
+          <div class="prob-body">홈페이지에 3개 이벤트 처리 로직이 수반되어 운영 복잡성 지속 증가. 뉴플랫폼 개편 시 약 5명, 현재 운영 시 월 1.1명 투입.</div>
         </div>
         <div class="prob">
           <div class="prob-head"><span class="badge b-pend">구조적 문제</span><span class="prob-title" style="margin-left:4px">데이터 제공 요청 증가</span></div>
-          <div class="prob-body"><span class="tt" data-tip="DB(Database): 수집된 데이터가 저장되는 곳. 현재 전략부문·콘텐츠운영부는 직접 접근 권한이 없어 필요한 데이터가 있을 때마다 개발팀에 추출 요청을 해야 함.">DB</span> 직접 접근 권한이 없어 필요한 데이터가 있을 때마다 개발팀에 요청해야 하는 구조. 이 요청이 쌓이면서 개발 리소스 소모가 심해지고 있음. 예) 월별 인기기사, 프리미엄기사 성과측정, 월별 포상 데이터 등.</div>
+          <div class="prob-body">DB 직접 접근 권한이 없어 필요한 데이터가 있을 때마다 개발팀에 요청해야 하는 구조. 이 요청이 쌓이면서 개발 리소스 소모가 심해지고 있음. 예) 월별 인기기사, 프리미엄기사 성과측정, 월별 포상 데이터 등.</div>
         </div>
       </div>
     </div>
@@ -262,7 +262,7 @@
         <thead><tr><th>협의 필요 항목</th><th>내용</th></tr></thead>
         <tbody>
           <tr><td>데이터 정의·확정 주체</td><td>어느 부문이 데이터 기준을 최종 확정하는지 미정</td></tr>
-          <tr><td>검수 주체 및 역할</td><td><span class="tt" data-tip="검수: 수집된 데이터가 정확한지, 누락은 없는지 확인하는 작업. 지금은 이걸 누가 해야 하는지 명확한 기준이 없음.">검수</span>를 누가, 어떤 기준으로 할지 미정</td></tr>
+          <tr><td>검수 주체 및 역할</td><td>검수를 누가, 어떤 기준으로 할지 미정</td></tr>
           <tr><td>전사 데이터 일관성 유지</td><td>공통 <span class="tt" data-tip="쿼리(Query): 데이터베이스에서 원하는 데이터를 꺼내오는 질의문(코드). 같은 지표를 부문마다 다른 쿼리로 뽑으면 숫자가 달라질 수 있음.">쿼리</span> 기준 수립 및 유지 주체 필요 — 부문마다 다른 방식으로 같은 지표를 뽑는 상황 방지</td></tr>
           <tr><td>이슈 발생 시 대응 주체</td><td>수집·저장 이슈 vs 활용·해석 이슈 구분 기준 없음</td></tr>
           <tr><td>장기 비전·목표 수립</td><td>데이터 활용 방향에 대한 전사 합의 부재</td></tr>
@@ -273,8 +273,8 @@
         <thead><tr><th>부문</th><th>역할</th></tr></thead>
         <tbody>
           <tr><td>개발부문</td><td>요청받은 데이터 수집·저장, 원본 데이터 안정적 관리, 효율적인 분석용 데이터 제공</td></tr>
-          <tr><td>콘텐츠운영부</td><td>데이터 소비자 <span class="tt" data-tip="데이터 소비자: 직접 데이터를 분석하지 않고, 분석된 결과물을 전달받아 활용하는 역할.">ⓘ</span></td></tr>
-          <tr><td>데이터팀 (전략부문)</td><td>분석 주체, <span class="tt" data-tip="검수 주체: 수집 데이터의 정확성·누락 여부를 확인하는 담당. 개발부문 문서에는 이게 전략부문 역할로 기재돼 있음.">검수 주체</span>, <span class="tt" data-tip="결과 리포팅: 분석 결과를 상위 부서나 관련 부문에 보고하는 역할.">결과 리포팅 주체</span>, 데이터 소비자</td></tr>
+          <tr><td>콘텐츠운영부</td><td>데이터 소비자</td></tr>
+          <tr><td>데이터팀 (전략부문)</td><td>분석 주체, 검수 주체, 결과 리포팅 주체, 데이터 소비자</td></tr>
         </tbody>
       </table>
     </div>
@@ -305,12 +305,12 @@
           <div class="doc-card-head">HMAP 1.0</div>
           <div class="doc-card-body">
             <div class="doc-item"><div class="doc-dot"></div>개발서버정보</div>
-            <div class="doc-item"><div class="doc-dot"></div><span class="tt" data-tip="Elasticsearch: 1.0에서 데이터를 저장·검색하는 핵심 DB. 여기서는 어떤 항목들이 저장되는지 정의한 문서.">Elasticsearch 저장 데이터 정의</span></div>
+            <div class="doc-item"><div class="doc-dot"></div>Elasticsearch 저장 데이터 정의</div>
             <div class="doc-item"><div class="doc-dot"></div>저장 프로세스</div>
-            <div class="doc-item"><div class="doc-dot"></div><span class="tt" data-tip="유입경로 수집(채널코드): 독자가 어떤 경로(네이버 검색·카카오·SNS·직접 접속 등)로 기사에 들어왔는지를 구분하는 코드 체계와 수집 방법을 정의한 문서.">유입경로 수집 (채널코드)</span></div>
+            <div class="doc-item"><div class="doc-dot"></div>유입경로 수집 (채널코드)</div>
             <div class="doc-item"><div class="doc-dot"></div>용어정리</div>
             <div class="doc-item"><div class="doc-dot"></div>각종 개발문서</div>
-            <div class="doc-item"><div class="doc-dot"></div><span class="tt" data-tip="프론트 개발가이드: 웹페이지 화면단(프론트엔드)에서 통계 이벤트를 어떻게 심고 전송하는지 개발자 대상으로 작성한 가이드.">프론트 개발가이드</span></div>
+            <div class="doc-item"><div class="doc-dot"></div>프론트 개발가이드</div>
           </div>
         </div>
         <div class="doc-card">
